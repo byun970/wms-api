@@ -1,0 +1,18 @@
+spring:
+  config:
+    import: optional:application-secret.yaml
+  application:
+    name: wms-api
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/wms?serverTimezone=Asia/Seoul&createDatabaseIfNotExist=true
+    username: root
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
