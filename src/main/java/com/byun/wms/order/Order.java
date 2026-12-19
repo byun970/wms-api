@@ -1,0 +1,45 @@
+package com.byun.wms.order;
+
+import com.byun.wms.product.Product;
+import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "orders")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class Order {
+
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
+
+  @Column(nullable = false, unique = true, length = 30)
+  private String orderNo;
+
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false, length = 20)
+  private OrderStatus status;
+
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
+
+  @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<OrderItem> items = new ArrayList<>();
+
+  public Order(String orderNo) {
+    this.orderNo = orderNo;
+    this.status = OrderStatus.RECEIVED;
+    this.createdAt = LocalDateTime.now();
+  }
+
+  public void addItem(Product product, int quantity) {
+    items.add(new OrderItem(this, product, quantity));
+  }
+}
