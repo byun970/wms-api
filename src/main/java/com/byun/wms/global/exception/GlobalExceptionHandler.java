@@ -52,4 +52,10 @@ public class GlobalExceptionHandler {
   public ResponseEntity<ErrorResponse> handleNotReadable(HttpMessageNotReadableException e) {
     return ResponseEntity.badRequest().body(new ErrorResponse(400, "요청 본문(JSON)을 읽을 수 없습니다."));
   }
+
+  // 상태가 맞지 않을 때 (예 : 이미 피킹 중인 주문)
+  @ExceptionHandler(IllegalStateException.class)
+  public ResponseEntity<ErrorResponse> handleIllegalState(IllegalStateException e) {
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(409, e.getMessage()));
+  }
 }

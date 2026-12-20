@@ -13,4 +13,7 @@ public interface InventoryRepository extends JpaRepository<Inventory, Long> {
 
   @Query("select i from Inventory i join fetch i.product p join fetch i.location where p.sku = :sku")
   List<Inventory> findBySkuWithDetails(@Param("sku") String sku);
+
+  @Query("select i from Inventory i join fetch i.location where i.product.id in :productIds")
+  List<Inventory> findAllByProductIdsWithLocation(@Param("productIds") List<Long> productIds);
 }

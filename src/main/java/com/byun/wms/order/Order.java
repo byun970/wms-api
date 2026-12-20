@@ -42,4 +42,11 @@ public class Order {
   public void addItem(Product product, int quantity) {
     items.add(new OrderItem(this, product, quantity));
   }
+
+  public void startPicking() {
+    if (status != OrderStatus.RECEIVED) {
+      throw new IllegalStateException("피킹을 시작할 수 없는 상태입니다: " + status);
+    }
+    this.status = OrderStatus.PICKING;
+  }
 }
