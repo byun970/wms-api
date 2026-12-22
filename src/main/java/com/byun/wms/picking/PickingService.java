@@ -5,6 +5,7 @@ import com.byun.wms.inventory.InventoryRepository;
 import com.byun.wms.order.Order;
 import com.byun.wms.order.OrderItem;
 import com.byun.wms.order.OrderRepository;
+import com.byun.wms.order.OrderResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -48,6 +49,7 @@ public class PickingService {
           .orElseThrow(
               () -> new ResponseStatusException(HttpStatus.CONFLICT, "재고가 부족합니다: " + item.getProduct().getSku()));
 
+      inventory.decrease(item.getQuantity());
       tasks.add(PickTask.of(inventory, item));
     }
 
@@ -55,5 +57,14 @@ public class PickingService {
 
     return PickingRouteResponse.of(order, route, routeOptimizer.totalDistance(route),
         routeOptimizer.totalDistance(tasks));
+  }
+
+  @Transactional
+  public OrderResponse completePicking(Long orderId) {
+    Order order = orderRepository.findByIdWithItems(orderId)
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "주문을 찾을 수 없습니다: " + orderId));
+
+    order.completePicking();
+    return OrderResponse.from(order);
   }
 }

@@ -49,4 +49,11 @@ public class Order {
     }
     this.status = OrderStatus.PICKING;
   }
+
+  public void completePicking() {
+    if (status != OrderStatus.PICKING) {
+      throw new IllegalStateException("피킹 중인 주문이 아닙니다." + status);
+    }
+    this.status = OrderStatus.COMPLETED;
+  }
 }
