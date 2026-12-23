@@ -4,6 +4,8 @@
 
 > 개인 프로젝트 · 2026.12 ~ 개발 중
 
+**🔗 사용해 보기: https://wms-picking-navi.vercel.app** (샘플 주문으로 피킹 시작 버튼을 눌러보세요)
+
 <img src="docs/picking.png" width="360" alt="피킹 내비 화면">
 
 화면(Vue 3 + TypeScript): https://github.com/byun970/wms-web
@@ -21,7 +23,7 @@
 | Framework | Spring Boot, Spring Data JPA, Bean Validation |
 | Database | MySQL |
 | Build | Gradle |
-| Infra | Docker, Docker Compose |
+| Infra | AWS EC2 (Ubuntu), Docker, Docker Compose, Vercel |
 
 ## 주요 기능
 
@@ -169,4 +171,4 @@ MySQL이 준비되기 전에 앱이 먼저 켜져 연결에 실패하지 않도�
 - [x] 경로 계산 테스트 코드
 - [ ] 주문, 피킹 API 테스트 코드
 - [x] 작업자용 모바일 웹 화면
-- [ ] Linux 서버에 배포
+- [x] Linux 서버에 배포
