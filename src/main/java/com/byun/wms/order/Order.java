@@ -52,8 +52,17 @@ public class Order {
 
   public void completePicking() {
     if (status != OrderStatus.PICKING) {
-      throw new IllegalStateException("피킹 중인 주문이 아닙니다." + status);
+      throw new IllegalStateException("피킹 중인 주문이 아닙니다: " + status);
     }
     this.status = OrderStatus.COMPLETED;
+  }
+
+  // 재고를 돌려놓고 접수 상태로 되돌린다. 다시 피킹을 시작할 수 있다
+  public void cancelPicking() {
+    if (status != OrderStatus.PICKING) {
+      throw new IllegalStateException("피킹 중인 주문이 아닙니다: " + status);
+    }
+    items.forEach(OrderItem::release);
+    this.status = OrderStatus.RECEIVED;
   }
 }

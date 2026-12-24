@@ -1,0 +1,10 @@
+# 테스트는 메모리 DB(H2)로 실행한다. MySQL을 켜지 않아도 되고, 개발용 데이터도 건드리지 않는다.
+spring:
+  datasource:
+    url: jdbc:h2:mem:wms;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop

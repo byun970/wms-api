@@ -23,6 +23,8 @@ public class DataInitializer implements CommandLineRunner {
   private final ProductRepository productRepository;
   private final InventoryRepository inventoryRepository;
 
+  static final int SAMPLE_QUANTITY = 100; // 샘플 재고 수량. 매일 이 값으로 되돌린다
+
   private static final String ZONE = "A";
   private static final int AISLES = 4; // 열 개수
   private static final int BAYS = 10; // 열마다 칸 개수
@@ -100,7 +102,7 @@ public class DataInitializer implements CommandLineRunner {
       inventories.add(Inventory.builder()
           .product(products.get(i))
           .location(locations.get(i))
-          .quantity(10 + random.nextInt(41)) // 10 ~ 50
+          .quantity(SAMPLE_QUANTITY)
           .build());
 
       // 앞 5개 상품은 한 칸 더
@@ -108,7 +110,7 @@ public class DataInitializer implements CommandLineRunner {
         inventories.add(Inventory.builder()
             .product(products.get(i))
             .location(locations.get(products.size() + i)) // 20번째 이후 칸이라 안 겹침
-            .quantity(10 + random.nextInt(41))
+            .quantity(SAMPLE_QUANTITY)
             .build());
       }
     }

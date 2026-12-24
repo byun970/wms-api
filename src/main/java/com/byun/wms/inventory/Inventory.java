@@ -44,4 +44,8 @@ public class Inventory {
     }
     this.quantity -= amount;
   }
+
+  public void increase(int amount) {
+    this.quantity += amount;
+  }
 }

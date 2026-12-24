@@ -21,4 +21,9 @@ public class PickingController {
   public OrderResponse completePicking(@PathVariable Long id) {
     return pickingService.completePicking(id);
   }
+
+  @PostMapping("/{id}/picking/cancel")
+  public OrderResponse cancelPicking(@PathVariable Long id) {
+    return pickingService.cancelPicking(id);
+  }
 }
